@@ -1,4 +1,4 @@
-import { copyGrid, getColor, isInside, setColorEmpty } from "@snk/types/grid";
+import { copyGrid, getColorSafe, setEmptySafe } from "@snk/types/grid";
 import { around4 } from "@snk/types/point";
 import { sortPush } from "./utils/sortPush";
 import {
@@ -12,15 +12,8 @@ import { isOutside } from "./outside";
 import { trimTunnelEnd, trimTunnelStart } from "./tunnel";
 import type { Outside } from "./outside";
 import type { Snake } from "@snk/types/snake";
-import type { Empty, Color, Grid } from "@snk/types/grid";
+import type { Color, Grid } from "@snk/types/grid";
 import type { Point } from "@snk/types/point";
-
-const getColorSafe = (grid: Grid, x: number, y: number) =>
-  isInside(grid, x, y) ? getColor(grid, x, y) : (0 as Empty);
-
-const setEmptySafe = (grid: Grid, x: number, y: number) => {
-  if (isInside(grid, x, y)) setColorEmpty(grid, x, y);
-};
 
 type M = { snake: Snake; parent: M | null; w: number };
 

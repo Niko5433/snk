@@ -8,19 +8,10 @@ import {
   snakeWillSelfCollide,
 } from "@snk/types/snake";
 import type { Snake } from "@snk/types/snake";
-import {
-  getColor,
-  Grid,
-  isEmpty,
-  isInside,
-  isInsideLarge,
-} from "@snk/types/grid";
+import { Grid, isEmptySafe, isInsideLarge } from "@snk/types/grid";
 import { getTunnelPath } from "./tunnel";
 import { around4 } from "@snk/types/point";
 import { sortPush } from "./utils/sortPush";
-
-const isEmptySafe = (grid: Grid, x: number, y: number) =>
-  !isInside(grid, x, y) || isEmpty(getColor(grid, x, y));
 
 type M = { snake: Snake; parent: M | null; w: number; f: number };
 export const getPathToPose = (snake0: Snake, target: Snake, grid?: Grid) => {
@@ -41,8 +32,6 @@ export const getPathToPose = (snake0: Snake, target: Snake, grid?: Grid) => {
   };
 
   const [t0, ...forbidden] = targetCells;
-
-  forbidden.slice(0, 3);
 
   const openList: M[] = [{ snake: snake0, w: 0 } as any];
   const closeList = new Set<string>();

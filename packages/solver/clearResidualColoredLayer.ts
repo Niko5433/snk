@@ -1,10 +1,4 @@
-import {
-  Empty,
-  getColor,
-  isEmpty,
-  isInside,
-  setColorEmpty,
-} from "@snk/types/grid";
+import { getColor, getColorSafe, isEmpty, setEmptySafe } from "@snk/types/grid";
 import { getHeadX, getHeadY, getSnakeLength } from "@snk/types/snake";
 import { getBestTunnel } from "./getBestTunnel";
 import { fillOutside, Outside } from "./outside";
@@ -143,10 +137,3 @@ export const getPriority = (grid: Grid, color: Color, tunnel: Point[]) => {
 
 const distanceSq = (ax: number, ay: number, bx: number, by: number) =>
   (ax - bx) ** 2 + (ay - by) ** 2;
-
-const getColorSafe = (grid: Grid, x: number, y: number) =>
-  isInside(grid, x, y) ? getColor(grid, x, y) : (0 as Empty);
-
-const setEmptySafe = (grid: Grid, x: number, y: number) => {
-  if (isInside(grid, x, y)) setColorEmpty(grid, x, y);
-};

@@ -1,4 +1,4 @@
-import { getColor, isEmpty, isInside } from "@snk/types/grid";
+import { isEmptySafe } from "@snk/types/grid";
 import { getHeadX, getHeadY, nextSnake } from "@snk/types/snake";
 import type { Snake } from "@snk/types/snake";
 import type { Grid } from "@snk/types/grid";
@@ -20,38 +20,6 @@ export const getTunnelPath = (snake0: Snake, tunnel: Point[]) => {
 
   return chain;
 };
-
-/**
- * assuming the grid change and the colors got deleted, update the tunnel
- */
-export const updateTunnel = (
-  grid: Grid,
-  tunnel: Point[],
-  toDelete: Point[],
-) => {
-  while (tunnel.length) {
-    const { x, y } = tunnel[0];
-    if (
-      isEmptySafe(grid, x, y) ||
-      toDelete.some((p) => p.x === x && p.y === y)
-    ) {
-      tunnel.shift();
-    } else break;
-  }
-
-  while (tunnel.length) {
-    const { x, y } = tunnel[tunnel.length - 1];
-    if (
-      isEmptySafe(grid, x, y) ||
-      toDelete.some((p) => p.x === x && p.y === y)
-    ) {
-      tunnel.pop();
-    } else break;
-  }
-};
-
-const isEmptySafe = (grid: Grid, x: number, y: number) =>
-  !isInside(grid, x, y) || isEmpty(getColor(grid, x, y));
 
 /**
  * remove empty cell from start

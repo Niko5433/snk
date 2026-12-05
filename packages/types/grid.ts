@@ -58,3 +58,16 @@ export const createEmptyGrid = (width: number, height: number) => ({
   height,
   data: new Uint8Array(width * height),
 });
+
+/**
+ * same as getColor, but cells outside the grid are considered empty
+ */
+export const getColorSafe = (grid: Grid, x: number, y: number) =>
+  isInside(grid, x, y) ? getColor(grid, x, y) : (0 as Empty);
+
+export const isEmptySafe = (grid: Grid, x: number, y: number) =>
+  !isInside(grid, x, y) || isEmpty(getColor(grid, x, y));
+
+export const setEmptySafe = (grid: Grid, x: number, y: number) => {
+  if (isInside(grid, x, y)) setColorEmpty(grid, x, y);
+};

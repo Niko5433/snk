@@ -91,6 +91,5 @@ const removeInterpolatedPositions = <T extends Point>(arr: T[]) =>
     const ex = (a.x + b.x) / 2;
     const ey = (a.y + b.y) / 2;
 
-    // return true;
     return !(Math.abs(ex - u.x) < 0.01 && Math.abs(ey - u.y) < 0.01);
   });

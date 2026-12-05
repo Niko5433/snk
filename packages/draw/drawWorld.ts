@@ -63,12 +63,6 @@ export const drawWorld = (
   drawStack(ctx, stack, max, grid.width * o.sizeCell, o);
 
   ctx.restore();
-
-  // ctx.save();
-  // ctx.translate(o.sizeCell + 100, (grid.height + 4) * o.sizeCell + 100);
-  // ctx.scale(0.6, 0.6);
-  // drawCircleStack(ctx, stack, o);
-  // ctx.restore();
 };
 
 export const drawLerpWorld = (

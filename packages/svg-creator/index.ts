@@ -128,11 +128,10 @@ export const createSvg = (
     "</svg>",
   ].join("");
 
-  return optimizeSvg(svg);
+  return svg;
 };
 
 const optimizeCss = (css: string) => minifyCss(css);
-const optimizeSvg = (svg: string) => svg;
 
 const generateColorVar = (drawOptions: DrawOptions) =>
   `

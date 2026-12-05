@@ -1,9 +1,9 @@
 import {
   getColor,
+  getColorSafe,
   isEmpty,
-  isInside,
   isInsideLarge,
-  setColorEmpty,
+  setEmptySafe,
 } from "@snk/types/grid";
 import {
   getHeadX,
@@ -17,7 +17,7 @@ import { getBestTunnel } from "./getBestTunnel";
 import { fillOutside } from "./outside";
 import type { Outside } from "./outside";
 import type { Snake } from "@snk/types/snake";
-import type { Color, Empty, Grid } from "@snk/types/grid";
+import type { Color, Grid } from "@snk/types/grid";
 
 export const clearCleanColoredLayer = (
   grid: Grid,
@@ -110,21 +110,9 @@ export const getTunnellablePoints = (
       ) {
         const tunnel = getBestTunnel(grid, outside, x, y, color, snakeN);
 
-        if (tunnel)
-          for (const p of tunnel)
-            if (!isEmptySafe(grid, p.x, p.y)) points.push(p);
+        if (tunnel) for (const p of tunnel) points.push(p);
       }
     }
 
   return points;
 };
-
-const getColorSafe = (grid: Grid, x: number, y: number) =>
-  isInside(grid, x, y) ? getColor(grid, x, y) : (0 as Empty);
-
-const setEmptySafe = (grid: Grid, x: number, y: number) => {
-  if (isInside(grid, x, y)) setColorEmpty(grid, x, y);
-};
-
-const isEmptySafe = (grid: Grid, x: number, y: number) =>
-  !isInside(grid, x, y) && isEmpty(getColor(grid, x, y));

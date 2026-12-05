@@ -1,4 +1,4 @@
-import { isInsideLarge, getColor, isInside, isEmpty } from "@snk/types/grid";
+import { isInsideLarge, isEmptySafe } from "@snk/types/grid";
 import { around4 } from "@snk/types/point";
 import {
   getHeadX,
@@ -46,7 +46,7 @@ export const getPathTo = (grid: Grid, snake0: Snake, x: number, y: number) => {
       if (
         isInsideLarge(grid, 2, nx, ny) &&
         !snakeWillSelfCollide(c.snake, dx, dy) &&
-        (!isInside(grid, nx, ny) || isEmpty(getColor(grid, nx, ny)))
+        isEmptySafe(grid, nx, ny)
       ) {
         const nsnake = nextSnake(c.snake, dx, dy);
         const key = nsnake.join();
