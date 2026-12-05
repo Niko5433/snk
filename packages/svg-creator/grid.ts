@@ -32,7 +32,7 @@ export const createGrid = (
 
   let i = 0;
   for (const { x, y, color, t } of cells) {
-    const id = t && "c" + (i++).toString(36);
+    const id = t !== null ? "c" + (i++).toString(36) : null;
     const m = (sizeCell - sizeDot) / 2;
 
     if (t !== null && id) {

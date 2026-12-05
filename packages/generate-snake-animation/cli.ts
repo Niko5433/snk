@@ -61,8 +61,8 @@ const source: Source = (() => {
     const i = uri.lastIndexOf("/");
     if (i === -1) return { username: uri };
     const username = uri.slice(i + 1);
-    let baseUrl = uri.slice(0, i + 1);
-    if (!baseUrl.startsWith("https://")) baseUrl = "https://" + baseUrl;
+    let baseUrl = uri.slice(0, i);
+    if (!/^https?:\/\//.test(baseUrl)) baseUrl = "https://" + baseUrl;
     return { username, baseUrl };
   };
 

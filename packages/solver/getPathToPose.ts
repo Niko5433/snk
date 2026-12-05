@@ -77,7 +77,7 @@ export const getPathToPose = (snake0: Snake, target: Snake, grid?: Grid) => {
 
         if (!closeList.has(key)) {
           const w = o.w + 1;
-          const h = Math.abs(nx - x) + Math.abs(ny - y);
+          const h = Math.abs(nx - t0.x) + Math.abs(ny - t0.y);
           const f = w + h;
 
           sortPush(openList, { f, w, snake, parent: o }, (a, b) => a.f - b.f);

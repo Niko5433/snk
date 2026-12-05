@@ -142,6 +142,6 @@ export const withTmpDir = async <T>(
   try {
     return await handler(dir);
   } finally {
-    fs.rmdirSync(dir, { recursive: true });
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 };
